@@ -1,6 +1,7 @@
 
 package br.ufpb.dcx.clara.lucena.sistemaGenrenciaAtividades;
 
+import java.io.IOException;
 import java.util.Scanner;
 import java.util.List;
 
@@ -10,11 +11,18 @@ public class TesteSistemaGerenciaAtividades {
 
         Scanner leitor = new Scanner(System.in);
 
-        GerenciadorAtividades sistema =
-                new OrganizadorAtividades();
+        GerenciadorAtividades sistema;
+
+        try {
+            sistema = new OrganizadorAtividades();
+
+        } catch ( ClassNotFoundException | IOException e) {
+            System.out.println("Erro ao recuperar atividades: " + e.getMessage());
+            leitor.close();
+            return;
+        }
 
         int opcao;
-
         do {
             System.out.println("1 - Cadastrar atividade");
             System.out.println("2 - Buscar atividade");
@@ -27,7 +35,8 @@ public class TesteSistemaGerenciaAtividades {
 
             try {
                 opcao = Integer.parseInt(leitor.nextLine());
-            } catch (NumberFormatException e) {
+            }
+            catch (NumberFormatException e) {
                 System.out.println("Digite um número válido!");
                 opcao = -1;
                 continue;
@@ -56,17 +65,13 @@ public class TesteSistemaGerenciaAtividades {
                     System.out.print("Prazo: ");
                     String prazo = leitor.nextLine();
 
-                    Atividade atividade = new Atividade(
-                            titulo, professor, disciplina,
-                            tipo, descricao, prazo
-                    );
+                    Atividade atividade = new Atividade(titulo, professor, disciplina, tipo, descricao, prazo);
 
                     try {
                         sistema.cadastrar(atividade);
-                        System.out.println(
-                                "Atividade cadastrada com sucesso!"
-                        );
-                    } catch (AtividadeDuplicadaException e) {
+                        System.out.println("Atividade cadastrada com sucesso!");
+                    }
+                    catch (AtividadeDuplicadaException e) {
                         System.out.println("Erro: " + e.getMessage());
                     }
                     break;
@@ -84,13 +89,12 @@ public class TesteSistemaGerenciaAtividades {
                     String tipoBusca = leitor.nextLine();
 
                     try {
-                        Atividade encontrada = sistema.buscar(
-                                tituloBusca, disciplinaBusca, tipoBusca
-                        );
+                        Atividade encontrada = sistema.buscar(tituloBusca, disciplinaBusca, tipoBusca);
 
                         System.out.println("\n" + encontrada);
 
-                    } catch (AtividadeNaoEncontradaException e) {
+                    }
+                    catch (AtividadeNaoEncontradaException e) {
                         System.out.println("Erro: " + e.getMessage());
                     }
                     break;
@@ -102,7 +106,8 @@ public class TesteSistemaGerenciaAtividades {
 
                     if (todas.isEmpty()) {
                         System.out.println("Nenhuma atividade cadastrada.");
-                    } else {
+                    }
+                    else {
                         for (Atividade a : todas) {
                             System.out.println("\n" + a);
                         }
@@ -122,17 +127,12 @@ public class TesteSistemaGerenciaAtividades {
                     String tipoConcluir = leitor.nextLine();
 
                     try {
-                        sistema.concluir(
-                                tituloConcluir,
-                                disciplinaConcluir,
-                                tipoConcluir
-                        );
+                        sistema.concluir(tituloConcluir, disciplinaConcluir, tipoConcluir);
 
-                        System.out.println(
-                                "Atividade concluída com sucesso!"
-                        );
+                        System.out.println("Atividade concluída com sucesso!");
 
-                    } catch (AtividadeNaoEncontradaException e) {
+                    }
+                    catch (AtividadeNaoEncontradaException e) {
                         System.out.println("Erro: " + e.getMessage());
                     }
                     break;
@@ -150,17 +150,12 @@ public class TesteSistemaGerenciaAtividades {
                     String tipoRemover = leitor.nextLine();
 
                     try {
-                        sistema.remover(
-                                tituloRemover,
-                                disciplinaRemover,
-                                tipoRemover
-                        );
+                        sistema.remover(tituloRemover, disciplinaRemover, tipoRemover);
 
-                        System.out.println(
-                                "Atividade removida com sucesso!"
-                        );
+                        System.out.println("Atividade removida com sucesso!");
 
-                    } catch (AtividadeNaoEncontradaException e) {
+                    }
+                    catch (AtividadeNaoEncontradaException e) {
                         System.out.println("Erro: " + e.getMessage());
                     }
                     break;
@@ -168,14 +163,12 @@ public class TesteSistemaGerenciaAtividades {
                 case 6:
                     System.out.println("\nATIVIDADES PENDENTES");
 
-                    List<Atividade> pendentes =
-                            sistema.listarPendentes();
+                    List<Atividade> pendentes = sistema.listarPendentes();
 
                     if (pendentes.isEmpty()) {
-                        System.out.println(
-                                "Nenhuma atividade pendente."
-                        );
-                    } else {
+                        System.out.println("Nenhuma atividade pendente.");
+                    }
+                    else {
                         for (Atividade a : pendentes) {
                             System.out.println("\n" + a);
                         }

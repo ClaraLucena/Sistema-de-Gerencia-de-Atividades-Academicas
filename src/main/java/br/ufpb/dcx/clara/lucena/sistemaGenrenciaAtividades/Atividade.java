@@ -1,7 +1,9 @@
 package br.ufpb.dcx.clara.lucena.sistemaGenrenciaAtividades;
+import java.io.Serializable;
 
+public class Atividade implements Serializable {
 
-public class Atividade {
+    private static final long serialVersionUID = 1L;
 
     private String titulo;
     private String professor;
@@ -11,9 +13,7 @@ public class Atividade {
     private String prazo;
     private boolean concluida;
 
-    public Atividade(String titulo, String professor,
-                     String disciplina, String tipo,
-                     String descricao, String prazo) {
+    public Atividade(String titulo, String professor, String disciplina, String tipo, String descricao, String prazo) {
 
         this.titulo = titulo;
         this.professor = professor;

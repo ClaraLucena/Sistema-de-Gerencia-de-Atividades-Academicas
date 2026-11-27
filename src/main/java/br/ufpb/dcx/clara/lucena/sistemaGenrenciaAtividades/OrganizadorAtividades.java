@@ -2,12 +2,24 @@ package br.ufpb.dcx.clara.lucena.sistemaGenrenciaAtividades;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.io.FileNotFoundException;
+import java.io.IOException;
 
 public class OrganizadorAtividades implements GerenciadorAtividades{
     private ArrayList<Atividade> atividades;
 
-    public OrganizadorAtividades(){
-        this.atividades = new ArrayList<>();
+    public OrganizadorAtividades()
+            throws IOException, ClassNotFoundException {
+
+        GravadorDeAtividades gravador = new GravadorDeAtividades();
+
+        try {
+            this.atividades = (ArrayList<Atividade>) gravador.recuperarAtividades();
+
+        }
+        catch (FileNotFoundException e) {
+            this.atividades = new ArrayList<>();
+        }
     }
     @Override
     public void cadastrar(Atividade atividade) throws AtividadeDuplicadaException{
@@ -22,9 +34,7 @@ public class OrganizadorAtividades implements GerenciadorAtividades{
         atividades.add(atividade);
     }
     @Override
-    public Atividade buscar(String titulo, String disciplina,
-                            String tipo)
-            throws AtividadeNaoEncontradaException {
+    public Atividade buscar(String titulo, String disciplina, String tipo) throws AtividadeNaoEncontradaException {
 
         for (Atividade a : atividades) {
 
