@@ -22,15 +22,23 @@ public class OrganizadorAtividades implements GerenciadorAtividades{
         atividades.add(atividade);
     }
     @Override
-    public Atividade buscar(String titulo, String disciplina, String tipo) throws AtividadeNaoEncontradaException{
-        for(Atividade a : atividades){
-            if(a.getTitulo().equals(titulo)
-            && a.getDisciplina().equals(disciplina)
-            && a.getTipo().equals(tipo)){
+    public Atividade buscar(String titulo, String disciplina,
+                            String tipo)
+            throws AtividadeNaoEncontradaException {
+
+        for (Atividade a : atividades) {
+
+            if (a.getTitulo().trim().equalsIgnoreCase(titulo.trim())
+                    && a.getDisciplina().trim().equalsIgnoreCase(disciplina.trim())
+                    && a.getTipo().trim().equalsIgnoreCase(tipo.trim())) {
+
                 return a;
             }
         }
-        throw new AtividadeNaoEncontradaException("Atividade não encontrada!");
+
+        throw new AtividadeNaoEncontradaException(
+                "Atividade não encontrada!"
+        );
     }
     @Override
     public void remover(String titulo, String disciplina, String tipo) throws AtividadeNaoEncontradaException {
@@ -48,12 +56,21 @@ public class OrganizadorAtividades implements GerenciadorAtividades{
 
     @Override
     public List<Atividade> listarTodas() {
-        return List.of();
+        return atividades;
     }
 
     @Override
     public List<Atividade> listarPendentes() {
-        return List.of();
+
+        List<Atividade> pendentes = new ArrayList<>();
+
+        for (Atividade a : atividades) {
+            if (!a.isConcluida()) {
+                pendentes.add(a);
+            }
+        }
+
+        return pendentes;
     }
 
 }
