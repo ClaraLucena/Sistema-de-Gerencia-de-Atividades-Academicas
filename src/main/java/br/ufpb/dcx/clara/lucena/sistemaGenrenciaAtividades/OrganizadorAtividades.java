@@ -8,25 +8,25 @@ import java.io.IOException;
 public class OrganizadorAtividades implements GerenciadorAtividades{
     private ArrayList<Atividade> atividades;
 
-    public OrganizadorAtividades()
-            throws IOException, ClassNotFoundException {
+
+    public OrganizadorAtividades() throws IOException {
 
         GravadorDeAtividades gravador = new GravadorDeAtividades();
 
         try {
-            this.atividades = (ArrayList<Atividade>) gravador.recuperarAtividades();
+            this.atividades = new ArrayList<>(gravador.recuperarAtividades());
 
         }
         catch (FileNotFoundException e) {
             this.atividades = new ArrayList<>();
         }
     }
+
     @Override
     public void cadastrar(Atividade atividade) throws AtividadeDuplicadaException{
 
         for(Atividade a : atividades){
-            if(a.getTitulo().equals(atividade.getTitulo())
-            && a.getDisciplina().equals(atividade.getDisciplina())
+            if(a.getTitulo().equals(atividade.getTitulo()) && a.getDisciplina().equals(atividade.getDisciplina())
             && a.getTipo().equals(atividade.getTipo())){
                 throw new AtividadeDuplicadaException("Essa atividade já está cadastrada!");
             }
@@ -38,17 +38,14 @@ public class OrganizadorAtividades implements GerenciadorAtividades{
 
         for (Atividade a : atividades) {
 
-            if (a.getTitulo().trim().equalsIgnoreCase(titulo.trim())
-                    && a.getDisciplina().trim().equalsIgnoreCase(disciplina.trim())
+            if (a.getTitulo().trim().equalsIgnoreCase(titulo.trim()) && a.getDisciplina().trim().equalsIgnoreCase(disciplina.trim())
                     && a.getTipo().trim().equalsIgnoreCase(tipo.trim())) {
 
                 return a;
             }
         }
 
-        throw new AtividadeNaoEncontradaException(
-                "Atividade não encontrada!"
-        );
+        throw new AtividadeNaoEncontradaException("Atividade não encontrada!");
     }
     @Override
     public void remover(String titulo, String disciplina, String tipo) throws AtividadeNaoEncontradaException {

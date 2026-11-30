@@ -1,5 +1,6 @@
 package br.ufpb.dcx.clara.lucena.sistemaGenrenciaAtividades;
 import java.io.Serializable;
+import java.util.Objects;
 
 public class Atividade implements Serializable {
 
@@ -74,5 +75,17 @@ public class Atividade implements Serializable {
                 "\nPrazo: " + prazo +
                 "\nStatus: " +
                 (concluida ? "Concluida" : "Pendente");
+    }
+
+    @Override
+    public boolean equals(Object o) {
+        if (o == null || getClass() != o.getClass()) return false;
+        Atividade atividade = (Atividade) o;
+        return Objects.equals(titulo, atividade.titulo) && Objects.equals(disciplina, atividade.disciplina) && Objects.equals(tipo, atividade.tipo);
+    }
+
+    @Override
+    public int hashCode() {
+        return Objects.hash(titulo, disciplina, tipo);
     }
 }

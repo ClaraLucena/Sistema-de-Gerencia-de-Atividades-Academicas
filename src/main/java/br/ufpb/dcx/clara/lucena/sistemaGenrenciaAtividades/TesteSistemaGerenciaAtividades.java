@@ -14,7 +14,7 @@ public class TesteSistemaGerenciaAtividades {
         try {
             sistema = new OrganizadorAtividades();
 
-        } catch (IOException | ClassNotFoundException e) {
+        } catch (IOException e ) {
             JOptionPane.showMessageDialog(null, "Erro ao recuperar atividades: " + e.getMessage());
             return;
         }
