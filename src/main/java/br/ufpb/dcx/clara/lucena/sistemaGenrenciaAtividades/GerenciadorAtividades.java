@@ -2,9 +2,6 @@ package br.ufpb.dcx.clara.lucena.sistemaGenrenciaAtividades;
 
 import java.util.List;
 
-
-import java.util.List;
-
 public interface GerenciadorAtividades {
 
     public void cadastrar(Atividade atividade) throws AtividadeDuplicadaException;
