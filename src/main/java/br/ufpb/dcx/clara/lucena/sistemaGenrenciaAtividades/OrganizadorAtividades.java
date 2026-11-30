@@ -26,10 +26,13 @@ public class OrganizadorAtividades implements GerenciadorAtividades{
     public void cadastrar(Atividade atividade) throws AtividadeDuplicadaException{
 
         for(Atividade a : atividades){
-            if(a.getTitulo().equals(atividade.getTitulo()) && a.getDisciplina().equals(atividade.getDisciplina())
-            && a.getTipo().equals(atividade.getTipo())){
+
+            if (a.getTitulo().trim().equalsIgnoreCase(atividade.getTitulo().trim()) && a.getDisciplina().trim().equalsIgnoreCase(atividade.getDisciplina().trim())
+                    && a.getTipo().trim().equalsIgnoreCase(atividade.getTipo().trim())) {
+
                 throw new AtividadeDuplicadaException("Essa atividade já está cadastrada!");
             }
+
         }
         atividades.add(atividade);
     }
