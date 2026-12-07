@@ -1,10 +1,9 @@
+
 package br.ufpb.dcx.clara.lucena.sistemaGenrenciaAtividades;
-import java.io.Serializable;
+
 import java.util.Objects;
 
-public class Atividade implements Serializable {
-
-    private static final long serialVersionUID = 1L;
+public class Atividade {
 
     private String titulo;
     private String professor;
@@ -14,7 +13,8 @@ public class Atividade implements Serializable {
     private String prazo;
     private boolean concluida;
 
-    public Atividade(String titulo, String professor, String disciplina, String tipo, String descricao, String prazo) {
+    public Atividade(String titulo, String professor, String disciplina,
+                     String tipo, String descricao, String prazo) {
 
         this.titulo = titulo;
         this.professor = professor;
@@ -79,9 +79,15 @@ public class Atividade implements Serializable {
 
     @Override
     public boolean equals(Object o) {
-        if (o == null || getClass() != o.getClass()) return false;
+        if (o == null || getClass() != o.getClass()) {
+            return false;
+        }
+
         Atividade atividade = (Atividade) o;
-        return Objects.equals(titulo, atividade.titulo) && Objects.equals(disciplina, atividade.disciplina) && Objects.equals(tipo, atividade.tipo);
+
+        return Objects.equals(titulo, atividade.titulo)
+                && Objects.equals(disciplina, atividade.disciplina)
+                && Objects.equals(tipo, atividade.tipo);
     }
 
     @Override
